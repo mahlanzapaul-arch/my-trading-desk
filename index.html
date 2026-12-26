@@ -13,7 +13,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 header{position:sticky;top:0;z-index:5;background:#0b1020ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
 .brand{font-weight:800;letter-spacing:.2px}.brand span{color:var(--gold)}.status{font-size:11px;color:var(--gold);border:1px solid #6b552a;padding:5px 8px;border-radius:20px}
-main{max-width:1100px;margin:auto;padding:18px 14px 100px}.eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase}
+main{max-width:1320px;margin:auto;padding:18px 10px 100px}.eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase}
 h1{font-size:25px;margin:6px 0 5px}h2{font-size:17px;margin:0 0 13px}.sub{color:var(--muted);font-size:13px;line-height:1.45}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
 .card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}
@@ -22,7 +22,7 @@ h1{font-size:25px;margin:6px 0 5px}h2{font-size:17px;margin:0 0 13px}.sub{color:
 .toolbar{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .pills{display:flex;gap:5px;flex-wrap:wrap}.pill,button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px 10px;font-size:12px}
 .pill.active{border-color:var(--blue);color:var(--blue)}
-.chart{height:260px;background:linear-gradient(180deg,#101a2b,#0d1524);border:1px solid var(--line);border-radius:10px;position:relative;overflow:hidden}
+.chart{height:300px;background:linear-gradient(180deg,#101a2b,#0d1524);border:1px solid var(--line);border-radius:10px;position:relative;overflow:hidden}
 .chart svg{width:100%;height:100%;display:block}.chart-note{position:absolute;top:10px;left:10px;background:#0b1020cc;padding:6px 8px;border-radius:7px;font-size:11px;color:var(--gold)}
 .chart-footer{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:9px}
 .metric{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.metric:last-child{border:0}.metric span:first-child{color:var(--muted)}
@@ -34,7 +34,7 @@ nav button{background:transparent;border:0;color:var(--muted);padding:7px 10px;d
 nav button.active{color:var(--blue)}nav b{font-size:17px;font-weight:500}
 .view{display:none}.view.active{display:block}
 input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text);margin-top:6px}
-@media(max-width:650px){.grid{gap:7px}.card{padding:10px}.price{font-size:16px}.layout{grid-template-columns:1fr}.chart{height:235px}main{padding-top:15px}h1{font-size:23px}}
+@media(max-width:650px){main{padding-left:6px;padding-right:6px}.panel{padding:11px}.grid{gap:7px}.card{padding:10px}.price{font-size:16px}.layout{grid-template-columns:1fr}.chart{height:235px}main{padding-top:15px}h1{font-size:23px}}
 </style>
 </head>
 <body>
@@ -50,17 +50,17 @@ input{width:100%;background:var(--panel2);border:1px solid var(--line);border-ra
 <div class="layout">
 <div class="panel">
 <div class="toolbar"><div><div class="eyebrow">Chart workspace</div><h2 style="margin:4px 0 0">XAUUSD · Gold</h2></div><div class="pills"><button class="pill active">1H</button><button class="pill">15M</button><button class="pill">5M</button><button class="pill">1M</button></div></div>
-<div id="tv-chart" style="height:390px;background:#0d1524;border:1px solid var(--line);border-radius:10px;overflow:hidden"></div>
+<div id="tv-chart" style="height:440px;background:#0d1524;border:1px solid var(--line);border-radius:10px;overflow:hidden"></div>
 <div class="chart-footer"><span>Chart: TradingView · separate from quote feed</span><span>Timezone: Africa/Johannesburg</span></div>
 </div>
 <div class="panel"><div class="eyebrow">AI market analyst</div><h2 style="margin-top:4px">Analysis snapshot</h2>
-<div class="metric"><span>Market bias</span><b>Not evaluated</b></div><div class="metric"><span>Structure</span><b>Awaiting candles</b></div><div class="metric"><span>Liquidity</span><b>Awaiting candles</b></div><div class="metric"><span>Setup quality</span><b>—</b></div>
-<div class="signal" style="margin-top:13px"><strong>Analysis engine not connected</strong>Signals will only be generated after the market-data feed and rule engine are implemented.</div>
+<div class="metric"><span>Market bias</span><b id="bias-value">Awaiting candles</b></div><div class="metric"><span>Structure</span><b id="structure-value">Awaiting candles</b></div><div class="metric"><span>Liquidity</span><b id="liquidity-value">Awaiting candles</b></div><div class="metric"><span>Setup quality</span><b id="quality-value">Not rated</b></div>
+<div class="signal" style="margin-top:13px" id="analysis-summary"><strong>Waiting for candle data</strong>Structure and liquidity analysis will appear here when OHLC candles are received.</div>
 </div></div>
-<div class="notice"><b>Feed test:</b> Prices are requested from Biquote, an independent MT5-sourced indicative feed—not your XM account. The connection has not yet been verified on this hosted site. If a quote cannot be read, the card will show an error instead of inventing a price. No trading signals or orders are enabled.</div>
+<div class="notice"><b>Data note:</b> Quotes and candle data use Biquote, an independent indicative feed—not your XM account. Feed symbols and prices may differ from XM. Structure analysis is rule-based and must be forward-tested before you rely on it. No trades are placed automatically.</div>
 </section>
-<section id="charts" class="view"><div class="eyebrow">Stage 2 · chart workspace</div><h1>Market charts</h1><p class="sub">Embedded external charts for analysis. These are not XM account quotes and may differ from XM pricing or session settings.</p><div class="panel"><div class="toolbar"><h2 style="margin:0">Select market</h2><div class="pills" id="symbol-pills"><button class="pill active" data-symbol="OANDA:XAUUSD">XAUUSD</button><button class="pill" data-symbol="CAPITALCOM:US100">NASDAQ</button><button class="pill" data-symbol="CAPITALCOM:US30">US30</button></div></div><div id="tv-chart-full" style="height:520px;background:#0d1524;border:1px solid var(--line);border-radius:10px;overflow:hidden"></div><p class="sub" style="margin-top:10px">Chart provider: TradingView widget. Symbol availability and real-time status depend on the provider and its data agreements.</p></div></section>
-<section id="analysis" class="view"><div class="eyebrow">Decision support</div><h1>AI analysis</h1><p class="sub">The analyst will explain its reasoning using your rules: market structure, BSL/SSL, order blocks, sweeps, grabs and confirmation.</p><div class="panel"><h2>Analysis checklist</h2><div class="metric"><span>Trend / structure</span><b>Not yet available</b></div><div class="metric"><span>Internal liquidity</span><b>Not yet available</b></div><div class="metric"><span>Order block</span><b>Not yet available</b></div><div class="metric"><span>Sweep / grab</span><b>Not yet available</b></div><div class="metric"><span>Confirmation</span><b>Not yet available</b></div></div></section>
+<section id="charts" class="view"><div class="eyebrow">Stage 2 · chart workspace</div><h1>Market charts</h1><p class="sub">Embedded external charts for analysis. These are not XM account quotes and may differ from XM pricing or session settings.</p><div class="panel"><div class="toolbar"><h2 style="margin:0">Select market</h2><div class="pills" id="symbol-pills"><button class="pill active" data-symbol="OANDA:XAUUSD">XAUUSD</button><button class="pill" data-symbol="CAPITALCOM:US100">NASDAQ</button><button class="pill" data-symbol="CAPITALCOM:US30">US30</button></div></div><div id="tv-chart-full" style="height:560px;background:#0d1524;border:1px solid var(--line);border-radius:10px;overflow:hidden"></div><p class="sub" style="margin-top:10px">Chart provider: TradingView widget. Symbol availability and real-time status depend on the provider and its data agreements.</p></div></section>
+<section id="analysis" class="view"><div class="eyebrow">Decision support</div><h1>AI analysis</h1><p class="sub">The analyst will explain its reasoning using your rules: market structure, BSL/SSL, order blocks, sweeps, grabs and confirmation.</p><div class="panel"><h2>Analysis checklist</h2><div class="metric"><span>Trend / structure</span><b id="detail-structure">Waiting for candles</b></div><div class="metric"><span>Breakout / CHoCH</span><b id="detail-break">Waiting for candles</b></div><div class="metric"><span>BSL / SSL</span><b id="detail-liquidity">Waiting for candles</b></div><div class="metric"><span>Wick sweep / body grab</span><b id="detail-event">Waiting for candles</b></div><div class="metric"><span>Order block</span><b id="detail-ob">Waiting for candles</b></div><p class="sub" id="analysis-caveat">Analysis uses the latest available 1-hour candles. It is educational decision support, not an automatic trade signal.</p></div></section>
 <section id="signals" class="view"><div class="eyebrow">Manual execution only</div><h1>Signals</h1><p class="sub">Potential setups will appear here after rule validation. You approve and execute trades yourself in MT5.</p><div class="panel"><div class="signal"><strong>No signals yet</strong>We will not create signals from missing or simulated market data.</div></div></section>
 <section id="settings" class="view"><div class="eyebrow">Configuration</div><h1>Settings</h1><div class="panel"><h2>Platform preferences</h2><div class="metric"><span>Market data</span><b>Biquote · public feed test</b></div><div class="metric"><span>XM connection</span><b>Not connected</b></div><label class="sub" for="broker">Broker</label><input id="broker" value="XM MetaTrader 5" readonly><label class="sub" for="markets">Watchlist</label><input id="markets" value="XAUUSD, Nasdaq, US30" readonly><label class="sub" for="mode">Execution mode</label><input id="mode" value="Analysis and signals only" readonly><p class="sub">We'll configure the exact XM symbol names and account connection method when we build the data bridge.</p></div></section>
 </main>
@@ -97,7 +97,7 @@ function loadTradingView(containerId, symbol, height) {
   mount.appendChild(script);
   el.appendChild(mount);
 }
-loadTradingView("tv-chart", "OANDA:XAUUSD", 390);
+loadTradingView("tv-chart", "OANDA:XAUUSD", 440);
 loadTradingView("tv-chart-full", "OANDA:XAUUSD", 520);
 
 // Independent public quote-feed test. This does NOT connect to the user's XM account.
@@ -161,9 +161,96 @@ async function refreshQuotes() {
 }
 refreshQuotes();
 setInterval(refreshQuotes, 30000);
+
+// OHLC structure engine: 1-hour candles from the independent Biquote feed.
+const ANALYSIS_MARKETS = [
+  {symbol:"XAUUSD", label:"Gold"},
+  {symbol:"USTEC", label:"Nasdaq 100"},
+  {symbol:"US30", label:"US30"}
+];
+let activeAnalysis = "XAUUSD";
+const lastAnalyses = {};
+function firstVal(obj, keys) {
+  for (const k of keys) if (obj && obj[k] !== undefined && obj[k] !== null && obj[k] !== "") return Number(obj[k]);
+  return NaN;
+}
+function normalizeCandles(payload) {
+  let arr = Array.isArray(payload) ? payload : null;
+  if (!arr && payload && typeof payload === "object") {
+    for (const k of ["candles","data","ohlc","bars","result","items"]) if (Array.isArray(payload[k])) { arr=payload[k]; break; }
+  }
+  if (!arr) return [];
+  return arr.map(c => {
+    if (Array.isArray(c) && c.length >= 5) return {time:Number(c[0]),open:Number(c[1]),high:Number(c[2]),low:Number(c[3]),close:Number(c[4])};
+    if (!c || typeof c !== "object") return null;
+    const time=firstVal(c,["time","timestamp","t","date"]);
+    return {time,open:firstVal(c,["open","o"]),high:firstVal(c,["high","h"]),low:firstVal(c,["low","l"]),close:firstVal(c,["close","c"]) };
+  }).filter(c => c && [c.open,c.high,c.low,c.close].every(Number.isFinite) && c.high >= c.low);
+}
+function pivots(candles, span=3) {
+  const highs=[], lows=[];
+  for(let i=span;i<candles.length-span;i++) {
+    let isHigh=true,isLow=true;
+    for(let j=i-span;j<=i+span;j++) if(j!==i) { if(candles[j].high>=candles[i].high) isHigh=false; if(candles[j].low<=candles[i].low) isLow=false; }
+    if(isHigh) highs.push({index:i,price:candles[i].high});
+    if(isLow) lows.push({index:i,price:candles[i].low});
+  }
+  return {highs,lows};
+}
+function analyseCandles(c) {
+  if(c.length<25) throw new Error("Not enough candles (need at least 25)");
+  const {highs,lows}=pivots(c);
+  if(highs.length<2 || lows.length<2) throw new Error("Not enough confirmed swing points");
+  const h1=highs.at(-1),h0=highs.at(-2),l1=lows.at(-1),l0=lows.at(-2), last=c.at(-1);
+  const hh=h1.price>h0.price, hl=l1.price>l0.price, lh=h1.price<h0.price, ll=l1.price<l0.price;
+  let bias="Mixed / range",structure="Range / mixed";
+  if(hh&&hl){bias="Bullish";structure="HH + HL";} else if(lh&&ll){bias="Bearish";structure="LH + LL";}
+  let event="No confirmed break",breakType="No BOS / CHoCH";
+  const priorHigh=highs.at(-1), priorLow=lows.at(-1);
+  if(priorHigh && last.close>priorHigh.price) { event="Bullish body break"; breakType=(bias==="Bearish"?"Bullish CHoCH":"Bullish BOS"); }
+  else if(priorLow && last.close<priorLow.price) { event="Bearish body break"; breakType=(bias==="Bullish"?"Bearish CHoCH":"Bearish BOS"); }
+  const recentHigh=highs.at(-1), recentLow=lows.at(-1);
+  let liquidity="BSL near "+recentHigh.price.toFixed(2)+" · SSL near "+recentLow.price.toFixed(2);
+  let sweep="No recent sweep/grab";
+  if(last.high>recentHigh.price && last.close<recentHigh.price) sweep="BSL wick sweep";
+  else if(last.low<recentLow.price && last.close>recentLow.price) sweep="SSL wick sweep";
+  else if(last.close>recentHigh.price) sweep="BSL full-body grab / break";
+  else if(last.close<recentLow.price) sweep="SSL full-body grab / break";
+  let ob="No validated order block";
+  if(breakType.startsWith("Bullish")) {
+    for(let i=c.length-2;i>=Math.max(0,c.length-15);i--) if(c[i].close<c[i].open){ob="Potential bullish OB: "+c[i].low.toFixed(2)+"–"+c[i].high.toFixed(2);break;}
+  } else if(breakType.startsWith("Bearish")) {
+    for(let i=c.length-2;i>=Math.max(0,c.length-15);i--) if(c[i].close>c[i].open){ob="Potential bearish OB: "+c[i].low.toFixed(2)+"–"+c[i].high.toFixed(2);break;}
+  }
+  return {bias,structure,breakType,liquidity,sweep,ob,stamp:last.time};
+}
+function showAnalysis(symbol, a) {
+  if(symbol!==activeAnalysis) return;
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set("bias-value",a.bias);set("structure-value",a.structure);set("liquidity-value",a.sweep);set("quality-value","Not rated");
+  set("detail-structure",a.structure);set("detail-break",a.breakType);set("detail-liquidity",a.liquidity);set("detail-event",a.sweep);set("detail-ob",a.ob);
+  const summary=document.getElementById("analysis-summary");
+  if(summary) summary.innerHTML="<strong>Rule-based 1H analysis · "+symbol+"</strong>"+a.bias+" bias. "+a.breakType+". "+a.sweep+". No entry, stop-loss or take-profit is issued by this detector.";
+}
+async function refreshAnalysis() {
+  await Promise.all(ANALYSIS_MARKETS.map(async m=>{
+    try {
+      const url=FEED_BASE+encodeURIComponent(m.symbol)+"/ohlc?interval=1h&limit=150";
+      const response=await fetch(url,{cache:"no-store"}); if(!response.ok) throw new Error("OHLC HTTP "+response.status);
+      const candles=normalizeCandles(await response.json()); if(candles.length<25) throw new Error("Candle data unavailable or format not recognised");
+      const result=analyseCandles(candles);lastAnalyses[m.symbol]=result;showAnalysis(m.symbol,result);
+    } catch(err) {
+      if(m.symbol===activeAnalysis) {
+        const summary=document.getElementById("analysis-summary");if(summary)summary.innerHTML="<strong>Candle feed not ready</strong>"+(err.message||"Unable to read OHLC data")+". Quotes may work while historical candles are unavailable.";
+        ["bias-value","structure-value","liquidity-value","detail-structure","detail-break","detail-liquidity","detail-event","detail-ob"].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent="Awaiting candle data";});
+      }
+    }
+  }));
+}
+refreshAnalysis();setInterval(refreshAnalysis,60000);
 document.querySelectorAll("#symbol-pills button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll("#symbol-pills button").forEach(x => x.classList.toggle("active", x === b));
-  loadTradingView("tv-chart-full", b.dataset.symbol, 520);
+  loadTradingView("tv-chart-full", b.dataset.symbol, 560); activeAnalysis = b.dataset.symbol.includes("XAUUSD") ? "XAUUSD" : b.dataset.symbol.includes("US100") ? "USTEC" : "US30"; if(lastAnalyses[activeAnalysis]) showAnalysis(activeAnalysis,lastAnalyses[activeAnalysis]); refreshAnalysis();
 }));
 const tabs=[...document.querySelectorAll('nav button')],views=[...document.querySelectorAll('.view')];
 tabs.forEach(btn=>btn.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===btn));views.forEach(v=>v.classList.toggle('active',v.id===btn.dataset.view));window.scrollTo({top:0,behavior:'smooth'});}));
