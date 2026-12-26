@@ -38,31 +38,31 @@ input{width:100%;background:var(--panel2);border:1px solid var(--line);border-ra
 </style>
 </head>
 <body>
-<header><div class="brand">MY <span>TRADING</span> DESK</div><div class="status">● DEMO MODE</div></header>
+<header><div class="brand">MY <span>TRADING</span> DESK</div><div class="status" id="feed-status">● CHECKING FEED</div></header>
 <main>
 <section id="dashboard" class="view active">
 <div class="eyebrow">Personal trading terminal</div><h1>Market overview</h1><div class="sub">Your three markets, one workspace. Live XM data is not connected yet.</div>
 <div class="grid">
-<div class="card"><div class="asset">XAUUSD · GOLD</div><div class="price">—</div><div class="change">Waiting for feed</div></div>
-<div class="card"><div class="asset">NAS100 · NASDAQ</div><div class="price">—</div><div class="change">Waiting for feed</div></div>
-<div class="card"><div class="asset">US30 · DOW</div><div class="price">—</div><div class="change">Waiting for feed</div></div>
+<div class="card" data-market="XAUUSD"><div class="asset">XAUUSD · GOLD</div><div class="price" id="price-XAUUSD">—</div><div class="change" id="meta-XAUUSD">Checking feed…</div></div>
+<div class="card" data-market="USTEC"><div class="asset">NASDAQ 100 · USTEC</div><div class="price" id="price-USTEC">—</div><div class="change" id="meta-USTEC">Checking feed…</div></div>
+<div class="card" data-market="US30"><div class="asset">US30 · DOW</div><div class="price" id="price-US30">—</div><div class="change" id="meta-US30">Checking feed…</div></div>
 </div>
 <div class="layout">
 <div class="panel">
 <div class="toolbar"><div><div class="eyebrow">Chart workspace</div><h2 style="margin:4px 0 0">XAUUSD · Gold</h2></div><div class="pills"><button class="pill active">1H</button><button class="pill">15M</button><button class="pill">5M</button><button class="pill">1M</button></div></div>
 <div id="tv-chart" style="height:390px;background:#0d1524;border:1px solid var(--line);border-radius:10px;overflow:hidden"></div>
-<div class="chart-footer"><span>Symbol: XM feed pending</span><span>Timezone: local device</span></div>
+<div class="chart-footer"><span>Chart: TradingView · separate from quote feed</span><span>Timezone: Africa/Johannesburg</span></div>
 </div>
 <div class="panel"><div class="eyebrow">AI market analyst</div><h2 style="margin-top:4px">Analysis snapshot</h2>
 <div class="metric"><span>Market bias</span><b>Not evaluated</b></div><div class="metric"><span>Structure</span><b>Awaiting candles</b></div><div class="metric"><span>Liquidity</span><b>Awaiting candles</b></div><div class="metric"><span>Setup quality</span><b>—</b></div>
 <div class="signal" style="margin-top:13px"><strong>Analysis engine not connected</strong>Signals will only be generated after the market-data feed and rule engine are implemented.</div>
 </div></div>
-<div class="notice"><b>Development preview:</b> This is the working Stage 1 interface. It does not display live prices, calculate indicators, or issue trade recommendations yet. No trades can be placed from this app.</div>
+<div class="notice"><b>Feed test:</b> Prices are requested from Biquote, an independent MT5-sourced indicative feed—not your XM account. The connection has not yet been verified on this hosted site. If a quote cannot be read, the card will show an error instead of inventing a price. No trading signals or orders are enabled.</div>
 </section>
 <section id="charts" class="view"><div class="eyebrow">Stage 2 · chart workspace</div><h1>Market charts</h1><p class="sub">Embedded external charts for analysis. These are not XM account quotes and may differ from XM pricing or session settings.</p><div class="panel"><div class="toolbar"><h2 style="margin:0">Select market</h2><div class="pills" id="symbol-pills"><button class="pill active" data-symbol="OANDA:XAUUSD">XAUUSD</button><button class="pill" data-symbol="CAPITALCOM:US100">NASDAQ</button><button class="pill" data-symbol="CAPITALCOM:US30">US30</button></div></div><div id="tv-chart-full" style="height:520px;background:#0d1524;border:1px solid var(--line);border-radius:10px;overflow:hidden"></div><p class="sub" style="margin-top:10px">Chart provider: TradingView widget. Symbol availability and real-time status depend on the provider and its data agreements.</p></div></section>
 <section id="analysis" class="view"><div class="eyebrow">Decision support</div><h1>AI analysis</h1><p class="sub">The analyst will explain its reasoning using your rules: market structure, BSL/SSL, order blocks, sweeps, grabs and confirmation.</p><div class="panel"><h2>Analysis checklist</h2><div class="metric"><span>Trend / structure</span><b>Not yet available</b></div><div class="metric"><span>Internal liquidity</span><b>Not yet available</b></div><div class="metric"><span>Order block</span><b>Not yet available</b></div><div class="metric"><span>Sweep / grab</span><b>Not yet available</b></div><div class="metric"><span>Confirmation</span><b>Not yet available</b></div></div></section>
 <section id="signals" class="view"><div class="eyebrow">Manual execution only</div><h1>Signals</h1><p class="sub">Potential setups will appear here after rule validation. You approve and execute trades yourself in MT5.</p><div class="panel"><div class="signal"><strong>No signals yet</strong>We will not create signals from missing or simulated market data.</div></div></section>
-<section id="settings" class="view"><div class="eyebrow">Configuration</div><h1>Settings</h1><div class="panel"><h2>Platform preferences</h2><label class="sub" for="broker">Broker</label><input id="broker" value="XM MetaTrader 5" readonly><label class="sub" for="markets">Watchlist</label><input id="markets" value="XAUUSD, Nasdaq, US30" readonly><label class="sub" for="mode">Execution mode</label><input id="mode" value="Analysis and signals only" readonly><p class="sub">We'll configure the exact XM symbol names and account connection method when we build the data bridge.</p></div></section>
+<section id="settings" class="view"><div class="eyebrow">Configuration</div><h1>Settings</h1><div class="panel"><h2>Platform preferences</h2><div class="metric"><span>Market data</span><b>Biquote · public feed test</b></div><div class="metric"><span>XM connection</span><b>Not connected</b></div><label class="sub" for="broker">Broker</label><input id="broker" value="XM MetaTrader 5" readonly><label class="sub" for="markets">Watchlist</label><input id="markets" value="XAUUSD, Nasdaq, US30" readonly><label class="sub" for="mode">Execution mode</label><input id="mode" value="Analysis and signals only" readonly><p class="sub">We'll configure the exact XM symbol names and account connection method when we build the data bridge.</p></div></section>
 </main>
 <nav>
 <button class="active" data-view="dashboard"><b>⌂</b>Home</button>
@@ -99,6 +99,68 @@ function loadTradingView(containerId, symbol, height) {
 }
 loadTradingView("tv-chart", "OANDA:XAUUSD", 390);
 loadTradingView("tv-chart-full", "OANDA:XAUUSD", 520);
+
+// Independent public quote-feed test. This does NOT connect to the user's XM account.
+const FEED_SYMBOLS = ["XAUUSD", "USTEC", "US30"];
+const FEED_BASE = "https://biquote.io/api/";
+function findQuote(payload) {
+  const priority = ["price", "last", "lastprice", "close", "bid", "ask", "value"];
+  function walk(value, depth=0) {
+    if (!value || typeof value !== "object" || depth > 5) return null;
+    if (Array.isArray(value)) {
+      for (const item of value) { const found = walk(item, depth+1); if (found) return found; }
+      return null;
+    }
+    const entries = Object.entries(value);
+    const normalized = Object.fromEntries(entries.map(([k,v]) => [k.toLowerCase().replace(/[^a-z]/g,""),v]));
+    for (const key of priority) {
+      const v = normalized[key];
+      if (typeof v === "number" && Number.isFinite(v) && v > 0) return v;
+      if (typeof v === "string" && v.trim() && Number.isFinite(Number(v)) && Number(v) > 0) return Number(v);
+    }
+    for (const [,v] of entries) { const found = walk(v, depth+1); if (found) return found; }
+    return null;
+  }
+  if (payload && typeof payload === "object") {
+    const bid = walkKey(payload, ["bid"]), ask = walkKey(payload, ["ask"]);
+    if (bid && ask) return (bid + ask) / 2;
+  }
+  return walk(payload);
+}
+function walkKey(value, keys, depth=0) {
+  if (!value || typeof value !== "object" || depth > 5) return null;
+  for (const [k,v] of Object.entries(value)) {
+    if (keys.includes(k.toLowerCase()) && Number.isFinite(Number(v)) && Number(v) > 0) return Number(v);
+  }
+  for (const v of Object.values(value)) { const found=walkKey(v,keys,depth+1); if(found) return found; }
+  return null;
+}
+async function refreshQuotes() {
+  const status = document.getElementById("feed-status");
+  let successes = 0;
+  await Promise.all(FEED_SYMBOLS.map(async symbol => {
+    const priceEl = document.getElementById("price-" + symbol);
+    const metaEl = document.getElementById("meta-" + symbol);
+    try {
+      const response = await fetch(FEED_BASE + encodeURIComponent(symbol), {cache:"no-store"});
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const payload = await response.json();
+      const price = findQuote(payload);
+      if (!price) throw new Error("Unrecognised quote response");
+      priceEl.textContent = price.toLocaleString(undefined, {maximumFractionDigits: symbol === "XAUUSD" ? 3 : 2});
+      metaEl.textContent = "Indicative feed · updated " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+      metaEl.className = "change up";
+      successes++;
+    } catch (error) {
+      metaEl.textContent = "Feed unavailable · " + (error.message || "request failed");
+      metaEl.className = "change down";
+    }
+  }));
+  status.textContent = successes === 3 ? "● FEED CONNECTED" : successes ? "● PARTIAL FEED" : "● FEED UNAVAILABLE";
+  status.style.color = successes ? "var(--green)" : "var(--red)";
+}
+refreshQuotes();
+setInterval(refreshQuotes, 30000);
 document.querySelectorAll("#symbol-pills button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll("#symbol-pills button").forEach(x => x.classList.toggle("active", x === b));
   loadTradingView("tv-chart-full", b.dataset.symbol, 520);
