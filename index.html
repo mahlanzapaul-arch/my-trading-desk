@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Personal trading analysis workspace">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <title>My Trading Desk</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2b;--panel2:#172238;--line:#26334a;--muted:#92a0b8;--text:#edf2fb;--green:#39d39a;--red:#ff7185;--blue:#80aaff;--gold:#f2c66d}
+:root{color-scheme:light;--bg:#ffffff;--panel:#ffffff;--panel2:#f5f7fa;--line:#dce2e9;--muted:#687386;--text:#182230;--green:#16845b;--red:#c74758;--blue:#477bbd;--gold:#9a6a19}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{position:sticky;top:0;z-index:5;background:#0b1020ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+header{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
 .brand{font-weight:800;letter-spacing:.2px}.brand span{color:var(--gold)}.status{font-size:11px;color:var(--gold);border:1px solid #6b552a;padding:5px 8px;border-radius:20px}
 main{max-width:1320px;margin:auto;padding:18px 10px 100px}.eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase}
 h1{font-size:25px;margin:6px 0 5px}h2{font-size:17px;margin:0 0 13px}.sub{color:var(--muted);font-size:13px;line-height:1.45}
@@ -22,14 +22,14 @@ h1{font-size:25px;margin:6px 0 5px}h2{font-size:17px;margin:0 0 13px}.sub{color:
 .toolbar{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .pills{display:flex;gap:5px;flex-wrap:wrap}.pill,button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:8px 10px;font-size:12px}
 .pill.active{border-color:var(--blue);color:var(--blue)}
-.chart{height:300px;background:linear-gradient(180deg,#101a2b,#0d1524);border:1px solid var(--line);border-radius:10px;position:relative;overflow:hidden}
-.chart svg{width:100%;height:100%;display:block}.chart-loading{padding:18px;color:var(--muted);font-size:13px}.chart-legend{position:absolute;top:8px;left:8px;z-index:3;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}.chart-legend span{font-size:10px;padding:4px 6px;border-radius:5px;background:#0b1020df;border:1px solid #34415a;color:#dce6f7}.chart-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.annotated-chart .tv-lightweight-charts{position:relative;z-index:1}.chart-note{position:absolute;top:10px;left:10px;background:#0b1020cc;padding:6px 8px;border-radius:7px;font-size:11px;color:var(--gold)}
+.chart{height:300px;background:linear-gradient(180deg,#ffffff,#f7f9fc);border:1px solid var(--line);border-radius:10px;position:relative;overflow:hidden}
+.chart svg{width:100%;height:100%;display:block}.chart-loading{padding:18px;color:var(--muted);font-size:13px}.chart-legend{position:absolute;top:8px;left:8px;z-index:3;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}.chart-legend span{font-size:10px;padding:4px 6px;border-radius:5px;background:#ffffffed;border:1px solid #dce2e9;color:#263447}.chart-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.annotated-chart .tv-lightweight-charts{position:relative;z-index:1}.chart-note{position:absolute;top:10px;left:10px;background:#ffffffed;padding:6px 8px;border-radius:7px;font-size:11px;color:var(--gold)}
 .chart-footer{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:9px}
 .metric{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.metric:last-child{border:0}.metric span:first-child{color:var(--muted)}
 .signal{border-left:3px solid var(--gold);padding:10px 11px;background:var(--panel2);border-radius:8px;font-size:13px;line-height:1.45}
 .signal strong{display:block;margin-bottom:4px}.tag{font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
-.notice{margin-top:14px;padding:12px;border:1px solid #66552e;background:#211d16;border-radius:10px;color:#e8d4a5;font-size:12px;line-height:1.5}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#0d1424f5;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
+.notice{margin-top:14px;padding:12px;border:1px solid #66552e;background:#fffaf0;border-radius:10px;color:#72551c;font-size:12px;line-height:1.5}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#fffffffa;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
 nav button{background:transparent;border:0;color:var(--muted);padding:7px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px}
 nav button.active{color:var(--blue)}nav b{font-size:17px;font-weight:500}
 .view{display:none}.view.active{display:block}
@@ -50,7 +50,7 @@ input{width:100%;background:var(--panel2);border:1px solid var(--line);border-ra
 <div class="layout">
 <div class="panel">
 <div class="toolbar"><div><div class="eyebrow">Chart workspace</div><h2 style="margin:4px 0 0">XAUUSD · Gold</h2></div><div class="pills"><button class="pill active">1H</button><button class="pill">15M</button><button class="pill">5M</button><button class="pill">1M</button></div></div>
-<div id="tv-chart" class="annotated-chart" style="height:440px;background:#0d1524;border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative"><div class="chart-loading">Loading candle chart…</div></div>
+<div id="tv-chart" class="annotated-chart" style="height:440px;background:#ffffff;border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative"><div class="chart-loading">Loading candle chart…</div></div>
 <div class="chart-footer"><span>Chart: Biquote OHLC · annotated by our strategy engine</span><span>Timezone: Africa/Johannesburg</span></div>
 </div>
 <div class="panel"><div class="eyebrow">AI market analyst</div><h2 style="margin-top:4px">Analysis snapshot</h2>
@@ -59,7 +59,7 @@ input{width:100%;background:var(--panel2);border:1px solid var(--line);border-ra
 </div></div>
 <div class="notice"><b>Data note:</b> Quotes and candle data use Biquote, an independent indicative feed—not your XM account. Feed symbols and prices may differ from XM. Structure analysis is rule-based and must be forward-tested before you rely on it. No trades are placed automatically.</div>
 </section>
-<section id="charts" class="view"><div class="eyebrow">Stage 2 · chart workspace</div><h1>Market charts</h1><p class="sub">Embedded external charts for analysis. Candles are from the independent Biquote feed, not your XM account. Visual structure labels are rule-based.</p><div class="panel"><div class="toolbar"><h2 style="margin:0">Select market</h2><div class="pills" id="symbol-pills"><button class="pill active" data-symbol="OANDA:XAUUSD">XAUUSD</button><button class="pill" data-symbol="CAPITALCOM:US100">NASDAQ</button><button class="pill" data-symbol="CAPITALCOM:US30">US30</button></div></div><div id="tv-chart-full" class="annotated-chart" style="height:560px;background:#0d1524;border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative"><div class="chart-loading">Loading candle chart…</div></div><p class="sub" style="margin-top:10px">Chart provider: TradingView widget. Symbol availability and real-time status depend on the provider and its data agreements.</p></div></section>
+<section id="charts" class="view"><div class="eyebrow">Stage 2 · chart workspace</div><h1>Market charts</h1><p class="sub">Embedded external charts for analysis. Candles are from the independent Biquote feed, not your XM account. Visual structure labels are rule-based.</p><div class="panel"><div class="toolbar"><h2 style="margin:0">Select market</h2><div class="pills" id="symbol-pills"><button class="pill active" data-symbol="OANDA:XAUUSD">XAUUSD</button><button class="pill" data-symbol="CAPITALCOM:US100">NASDAQ</button><button class="pill" data-symbol="CAPITALCOM:US30">US30</button></div></div><div id="tv-chart-full" class="annotated-chart" style="height:560px;background:#ffffff;border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative"><div class="chart-loading">Loading candle chart…</div></div><p class="sub" style="margin-top:10px">Chart provider: TradingView widget. Symbol availability and real-time status depend on the provider and its data agreements.</p></div></section>
 <section id="analysis" class="view"><div class="eyebrow">Decision support</div><h1>AI analysis</h1><p class="sub">The analyst will explain its reasoning using your rules: market structure, BSL/SSL, order blocks, sweeps, grabs and confirmation.</p><div class="panel"><h2>Analysis checklist</h2><div class="metric"><span>Trend / structure</span><b id="detail-structure">Waiting for candles</b></div><div class="metric"><span>Breakout / CHoCH</span><b id="detail-break">Waiting for candles</b></div><div class="metric"><span>BSL / SSL</span><b id="detail-liquidity">Waiting for candles</b></div><div class="metric"><span>Wick sweep / body grab</span><b id="detail-event">Waiting for candles</b></div><div class="metric"><span>Order block</span><b id="detail-ob">Waiting for candles</b></div><p class="sub" id="analysis-caveat">Chart annotations and analysis use the latest available 1-hour candles. It is educational decision support, not an automatic trade signal.</p></div></section>
 <section id="signals" class="view"><div class="eyebrow">Manual execution only</div><h1>Signals</h1><p class="sub">Potential setups will appear here after rule validation. You approve and execute trades yourself in MT5.</p><div class="panel"><div class="signal"><strong>No signals yet</strong>We will not create signals from missing or simulated market data.</div></div></section>
 <section id="settings" class="view"><div class="eyebrow">Configuration</div><h1>Settings</h1><div class="panel"><h2>Platform preferences</h2><div class="metric"><span>Market data</span><b>Biquote · public feed test</b></div><div class="metric"><span>XM connection</span><b>Not connected</b></div><label class="sub" for="broker">Broker</label><input id="broker" value="XM MetaTrader 5" readonly><label class="sub" for="markets">Watchlist</label><input id="markets" value="XAUUSD, Nasdaq, US30" readonly><label class="sub" for="mode">Execution mode</label><input id="mode" value="Analysis and signals only" readonly><p class="sub">We'll configure the exact XM symbol names and account connection method when we build the data bridge.</p></div></section>
@@ -78,29 +78,40 @@ const chartState = {};
 function loadAnnotatedChart(containerId, symbol, height) {
   const el=document.getElementById(containerId); if(!el) return;
   el.innerHTML='<div class="chart-loading">Loading candle history…</div>';
-  const loadLib=()=>new Promise((resolve,reject)=>{
-    if(window.LightweightCharts) return resolve();
-    const sc=document.createElement('script'); sc.src='https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js'; sc.onload=resolve; sc.onerror=()=>reject(new Error('Chart library could not load')); document.head.appendChild(sc);
-  });
-  loadLib().then(()=>drawAnnotatedChart(containerId,symbol,height)).catch(e=>{el.innerHTML='<div class="chart-loading">'+e.message+'</div>';});
+  const loadLib=async()=>{
+    if(window.LightweightCharts) return;
+    const urls=[
+      'https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js',
+      'https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js'
+    ];
+    let lastError;
+    for(const src of urls){
+      try{await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src=src;sc.onload=()=>window.LightweightCharts?resolve():reject(new Error('Chart library loaded without API'));sc.onerror=()=>reject(new Error('Could not load '+src));document.head.appendChild(sc);});return;}
+      catch(e){lastError=e;}
+    }
+    throw lastError||new Error('Chart library unavailable');
+  };
+  loadLib().then(()=>drawAnnotatedChart(containerId,symbol,height)).catch(e=>{el.innerHTML='<div class="chart-loading">Chart library unavailable. Check your internet connection and refresh. '+e.message+'</div>';});
 }
 function drawAnnotatedChart(containerId,symbol,height){
   const el=document.getElementById(containerId); if(!el||!window.LightweightCharts) return;
   if(chartInstances[containerId]){try{chartInstances[containerId].chart.remove();}catch(e){}}
-  el.innerHTML='<div class="chart-legend"><span>HH / HL / LH / LL</span><span>BOS / CHoCH</span><span>BSL / SSL</span><span>OB / FVG</span></div><div class="chart-canvas" style="position:absolute;inset:0"></div><svg class="chart-overlay" aria-hidden="true"></svg>';
+  el.innerHTML='<div class="chart-legend"><span>HH / HL / LH / LL</span><span>BOS / CHoCH</span><span>BSL / SSL</span><span>Grey OB / Blue FVG</span></div><div class="chart-canvas" style="position:absolute;inset:0"></div><svg class="chart-overlay" aria-hidden="true"></svg>';
   const canvas=el.querySelector('.chart-canvas'), overlay=el.querySelector('.chart-overlay');
-  const chart=LightweightCharts.createChart(canvas,{width:el.clientWidth,height:el.clientHeight,layout:{background:{color:'#0d1524'},textColor:'#aebbd0'},grid:{vertLines:{color:'#1a2940'},horzLines:{color:'#1a2940'}},rightPriceScale:{borderColor:'#34415a'},timeScale:{borderColor:'#34415a',timeVisible:true,secondsVisible:false},crosshair:{mode:0}});
-  const candles=chart.addCandlestickSeries({upColor:'#39d39a',downColor:'#ff7185',borderUpColor:'#39d39a',borderDownColor:'#ff7185',wickUpColor:'#39d39a',wickDownColor:'#ff7185'});
+  const chart=LightweightCharts.createChart(canvas,{width:el.clientWidth,height:el.clientHeight,layout:{background:{color:'#ffffff'},textColor:'#526071'},grid:{vertLines:{color:'#eef1f5'},horzLines:{color:'#eef1f5'}},rightPriceScale:{borderColor:'#dce2e9'},timeScale:{borderColor:'#dce2e9',timeVisible:true,secondsVisible:false},crosshair:{mode:0}});
+  const candles=chart.addCandlestickSeries({upColor:'#1d9b70',downColor:'#d65a67',borderUpColor:'#1d9b70',borderDownColor:'#d65a67',wickUpColor:'#1d9b70',wickDownColor:'#d65a67'});
   chartInstances[containerId]={chart,candles,overlay,symbol};
   const url=FEED_BASE+encodeURIComponent(symbol)+'/ohlc?interval=1h&limit=150';
   fetch(url,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('OHLC HTTP '+r.status);return r.json();}).then(payload=>{
     const data=normalizeCandles(payload).map(c=>({...c,time:normaliseTime(c.time)})).filter(c=>Number.isFinite(c.time)&&c.open>0&&c.high>=c.low);
-    if(data.length<25)throw new Error('Not enough historical candles for chart annotations');
-    data.sort((a,b)=>a.time-b.time); candles.setData(data); chart.timeScale().fitContent();
-    const analysis=analyseCandles(data); chartState[containerId]={data,analysis};
+    data.sort((a,b)=>a.time-b.time);
+    const unique=data.filter((c,i)=>i===0||c.time!==data[i-1].time);
+    if(unique.length<25)throw new Error('Historical OHLC returned '+unique.length+' usable candles; at least 25 are needed.');
+    candles.setData(unique); chart.timeScale().fitContent();
+    const analysis=analyseCandles(unique); chartState[containerId]={data:unique,analysis};
     if(containerId==='tv-chart' && symbol==='XAUUSD'){lastAnalyses[symbol]=analysis;showAnalysis(symbol,analysis);}
     drawChartAnnotations(containerId);
-  }).catch(e=>{el.querySelector('.chart-canvas').innerHTML='<div class="chart-loading">Candles unavailable: '+e.message+'</div>';});
+  }).catch(e=>{const target=el.querySelector('.chart-canvas');if(target)target.innerHTML='<div class="chart-loading">Candles unavailable: '+e.message+'. Price quotes can still work while historical OHLC is unavailable.</div>'; else el.innerHTML='<div class="chart-loading">Candles unavailable: '+e.message+'</div>'; });
   const ro=new ResizeObserver(()=>{chart.applyOptions({width:el.clientWidth,height:el.clientHeight});drawChartAnnotations(containerId);});ro.observe(el);
   chart.timeScale().subscribeVisibleTimeRangeChange(()=>drawChartAnnotations(containerId));
 }
@@ -114,7 +125,7 @@ function drawChartAnnotations(id){
   function labelAt(index,price,label,color,below){const x=chart.timeScale().logicalToCoordinate(index),y=candles.priceToCoordinate(price);if(x==null||y==null)return;add('circle',{cx:x,cy:y,r:3.2,fill:color,stroke:'#0d1524','stroke-width':1});add('text',{x:x+5,y:y+(below?13:-7),fill:color,'font-size':10,'font-weight':700},label);}
   highs.slice(-8).forEach((p,i)=>{const prev=highs[highs.length-9+i];const lab=prev?(p.price>prev.price?'HH':'LH'):'SH';labelAt(p.index,p.price,lab,'#ffbd70',false);});
   lows.slice(-8).forEach((p,i)=>{const prev=lows[lows.length-9+i];const lab=prev?(p.price>prev.price?'HL':'LL'):'SL';labelAt(p.index,p.price,lab,'#83b5ff',true);});
-  const rh=highs.at(-1),rl=lows.at(-1);if(rh)line(rh.price,'BSL','#e5ae68','3 4');if(rl)line(rl.price,'SSL','#7daeff','3 4');
+  const rh=highs.at(-1),rl=lows.at(-1);if(rh)line(rh.price,'BSL','#8b929c','3 4');if(rl)line(rl.price,'SSL','#8b929c','3 4');
   if(analysis.breakType.includes('BOS')||analysis.breakType.includes('CHoCH')){const bullish=analysis.breakType.startsWith('Bullish');const p=bullish?rh:rl;if(p)line(p.price,analysis.breakType,bullish?'#39d39a':'#ff7185','8 3');}
   const last=data[data.length-1];if(rh&&last.high>rh.price&&last.close<rh.price)labelAt(data.length-1,last.high,'BSL SWEEP','#ffcf7a',false);if(rl&&last.low<rl.price&&last.close>rl.price)labelAt(data.length-1,last.low,'SSL SWEEP','#80b4ff',true);
   // Mark full-body breaks (grab/acceptance) and likely displacement.
@@ -123,9 +134,9 @@ function drawChartAnnotations(id){
   // Premium / discount using the latest confirmed dealing range.
   if(rh&&rl&&rh.price>rl.price){const mid=(rh.price+rl.price)/2;const yTop=candles.priceToCoordinate(rh.price),yMid=candles.priceToCoordinate(mid),yBot=candles.priceToCoordinate(rl.price);if(yTop!=null&&yMid!=null&&yBot!=null){add('rect',{x:Math.max(0,w-110),y:Math.min(yTop,yMid),width:42,height:Math.abs(yMid-yTop),fill:'#ff7185','fill-opacity':.055});add('rect',{x:Math.max(0,w-110),y:Math.min(yMid,yBot),width:42,height:Math.abs(yBot-yMid),fill:'#39d39a','fill-opacity':.055});line(mid,'EQUILIBRIUM','#aab6ca','2 5');}}
   // Candidate order block: last opposing candle before the latest structure break.
-  if(analysis.breakType.startsWith('Bullish')||analysis.breakType.startsWith('Bearish')){const bullish=analysis.breakType.startsWith('Bullish');for(let i=data.length-2;i>=Math.max(0,data.length-18);i--){const q=data[i],opposite=bullish?q.close<q.open:q.close>q.open;if(!opposite)continue;const x1=chart.timeScale().timeToCoordinate(q.time),x2=chart.timeScale().timeToCoordinate(last.time),y1=candles.priceToCoordinate(q.high),y2=candles.priceToCoordinate(q.low);if([x1,x2,y1,y2].every(v=>v!=null)){add('rect',{x:Math.min(x1,x2),y:Math.min(y1,y2),width:Math.max(3,Math.abs(x2-x1)),height:Math.max(3,Math.abs(y2-y1)),fill:bullish?'#39d39a':'#ff7185','fill-opacity':.10,stroke:bullish?'#39d39a':'#ff7185','stroke-opacity':.7,'stroke-width':1});add('text',{x:Math.min(x1,x2)+4,y:Math.min(y1,y2)+11,fill:bullish?'#39d39a':'#ff7185','font-size':10,'font-weight':700},bullish?'BULLISH OB*':'BEARISH OB*');}break;}}
+  if(analysis.breakType.startsWith('Bullish')||analysis.breakType.startsWith('Bearish')){const bullish=analysis.breakType.startsWith('Bullish');for(let i=data.length-2;i>=Math.max(0,data.length-18);i--){const q=data[i],opposite=bullish?q.close<q.open:q.close>q.open;if(!opposite)continue;const x1=chart.timeScale().timeToCoordinate(q.time),x2=chart.timeScale().timeToCoordinate(last.time),y1=candles.priceToCoordinate(q.high),y2=candles.priceToCoordinate(q.low);if([x1,x2,y1,y2].every(v=>v!=null)){add('rect',{x:Math.min(x1,x2),y:Math.min(y1,y2),width:Math.max(3,Math.abs(x2-x1)),height:Math.max(3,Math.abs(y2-y1)),fill:'#9aa1aa','fill-opacity':.13,stroke:'#858d98','stroke-opacity':.75,'stroke-width':1});add('text',{x:Math.min(x1,x2)+4,y:Math.min(y1,y2)+11,fill:'#626b76','font-size':10,'font-weight':700},bullish?'BULLISH OB*':'BEARISH OB*');}break;}}
   // Draw recent fair-value gaps as shaded price/time boxes.
-  for(let i=Math.max(2,data.length-35);i<data.length;i++){const a=data[i-2],c=data[i];let top,bottom,color,tag;if(a.high<c.low){top=c.low;bottom=a.high;color='#39d39a';tag='FVG';}else if(a.low>c.high){top=a.low;bottom=c.high;color='#ff7185';tag='FVG';}else continue;const x1=chart.timeScale().timeToCoordinate(a.time),x2=chart.timeScale().timeToCoordinate(c.time),y1=candles.priceToCoordinate(top),y2=candles.priceToCoordinate(bottom);if([x1,x2,y1,y2].some(v=>v==null))continue;add('rect',{x:Math.min(x1,x2),y:Math.min(y1,y2),width:Math.max(2,Math.abs(x2-x1)),height:Math.max(2,Math.abs(y2-y1)),fill:color,'fill-opacity':.10,stroke:color,'stroke-opacity':.45,'stroke-width':.8});}
+  for(let i=Math.max(2,data.length-35);i<data.length;i++){const a=data[i-2],c=data[i];let top,bottom,color,tag;if(a.high<c.low){top=c.low;bottom=a.high;color='#8bcdf5';tag='FVG';}else if(a.low>c.high){top=a.low;bottom=c.high;color='#8bcdf5';tag='FVG';}else continue;const x1=chart.timeScale().timeToCoordinate(a.time),x2=chart.timeScale().timeToCoordinate(c.time),y1=candles.priceToCoordinate(top),y2=candles.priceToCoordinate(bottom);if([x1,x2,y1,y2].some(v=>v==null))continue;add('rect',{x:Math.min(x1,x2),y:Math.min(y1,y2),width:Math.max(2,Math.abs(x2-x1)),height:Math.max(2,Math.abs(y2-y1)),fill:color,'fill-opacity':.22,stroke:color,'stroke-opacity':.55,'stroke-width':.8});}
 }
 loadAnnotatedChart('tv-chart','XAUUSD',440);
 loadAnnotatedChart('tv-chart-full','XAUUSD',560);
@@ -205,18 +216,23 @@ function firstVal(obj, keys) {
   return NaN;
 }
 function normalizeCandles(payload) {
-  let arr = Array.isArray(payload) ? payload : null;
-  if (!arr && payload && typeof payload === "object") {
-    for (const k of ["candles","data","ohlc","bars","result","items"]) if (Array.isArray(payload[k])) { arr=payload[k]; break; }
+  let arr=Array.isArray(payload)?payload:null;
+  if(!arr&&payload&&typeof payload==='object'){
+    for(const k of ['candles','data','ohlc','bars','result','items','history','values']){
+      const v=payload[k]; if(Array.isArray(v)){arr=v;break;}
+      if(v&&typeof v==='object') for(const kk of ['candles','data','ohlc','bars','items','history']) if(Array.isArray(v[kk])){arr=v[kk];break;}
+      if(arr)break;
+    }
   }
-  if (!arr) return [];
-  return arr.map(c => {
-    if (Array.isArray(c) && c.length >= 5) return {time:Number(c[0]),open:Number(c[1]),high:Number(c[2]),low:Number(c[3]),close:Number(c[4])};
-    if (!c || typeof c !== "object") return null;
-    const time=firstVal(c,["time","timestamp","t","date"]);
-    return {time,open:firstVal(c,["open","o"]),high:firstVal(c,["high","h"]),low:firstVal(c,["low","l"]),close:firstVal(c,["close","c"]) };
-  }).filter(c => c && [c.open,c.high,c.low,c.close].every(Number.isFinite) && c.high >= c.low);
+  if(!arr)return [];
+  return arr.map(c=>{
+    if(Array.isArray(c)&&c.length>=5)return {time:c[0],open:Number(c[1]),high:Number(c[2]),low:Number(c[3]),close:Number(c[4])};
+    if(!c||typeof c!=='object')return null;
+    const pick=(keys)=>{for(const k of keys){if(c[k]!==undefined&&c[k]!==null&&c[k]!=='')return c[k];}return NaN;};
+    return {time:pick(['time','timestamp','t','date','datetime']),open:Number(pick(['open','o'])),high:Number(pick(['high','h'])),low:Number(pick(['low','l'])),close:Number(pick(['close','c']))};
+  }).filter(c=>c&&[c.open,c.high,c.low,c.close].every(Number.isFinite)&&c.high>=c.low&&c.high>0&&c.low>0);
 }
+
 function pivots(candles, span=3) {
   const highs=[], lows=[];
   for(let i=span;i<candles.length-span;i++) {
